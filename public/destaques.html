@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionHub - Destaques</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="styles/style_destaques.css">
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <div class="logo">
+                <a href="index.html"> <img src="assets/logo sem bg.png" alt="Logo VisionHub"></a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar...">
+                <button><img src="assets/search.svg"></button>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="cart-icon"><img src="assets/cart4.svg"></div>
+            <div class="user-profile">
+        <img src="assets/person-fill.svg" alt="Foto do usuário">
+        <span>Usuário Cliente</span>
+        </div>
+    </div>
+    </header>
+
+    <div class="banner">
+        <img src="assets/1.png">
+    </div>
+
+    <section class="destaques-section">
+    <div class="section-header">
+        <h2>Destaques</h2>
+        <p>Frete grátis, aproveite por tempo limitado.</p>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+        </div>
+</section>
+
+    <footer>
+        Todos os direitos reservados VisionHub
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const productsGrid = document.getElementById("products-grid");
+            const apiUrl = "http://localhost:3000/api/produtos";
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error("Não foi possível carregar os produtos.");
+                }
+                
+                const produtos = await response.json();
+                
+               
+                productsGrid.innerHTML = ""; 
+
+                
+                produtos.forEach(produto => {
+                    const productCard = document.createElement("a");
+                    
+                    
+                    productCard.href = `produto.html?id=${produto.id_produto}`;
+                    productCard.className = "product-card";
+                    
+                    productCard.innerHTML = `
+                        <img src="${produto.imagem_principal}" alt="${produto.nome}">
+                    `;
+                    
+                    productsGrid.appendChild(productCard);
+                });
+
+            } catch (error) {
+                console.error("Erro ao buscar produtos:", error);
+                productsGrid.innerHTML = "<p>Erro ao carregar produtos. Tente novamente mais tarde.</p>";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2a2a2a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(10, 222, 107, 0.15) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-voltar {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: rgb(203, 187, 255);
+            z-index: 10;
+        }
+        .senha-wrapper {
+            position: relative;
+        }
+
+        .toggle-senha {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .toggle-senha:hover {
+            color: #ccc;
+        }
+        .logo-header {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            z-index: 10;
+        }
+
+        .logo-header img {
+            width: 200px;
+            height: auto;
+        animation: waveMove 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes waveMove {
+        0% {
+        transform: translateY(0);
+        }
+        100% {
+        transform: translateY(10px);
+        }
+        }
+
+        .login-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            z-index: 1;
+        }
+
+        .glow-orb-left {
+            position: absolute;
+            top: -80px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(10, 222, 107, 0.4) 0%, rgba(10, 222, 107, 0.2) 40%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+        }
+
+        .glow-orb-right {
+            position: absolute;
+            bottom: -100px;
+            right: -80px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(10, 222, 107, 0.35) 0%, rgba(10, 222, 107, 0.15) 40%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.15) 0%, 
+                rgba(255, 255, 255, 0.08) 100%);
+            backdrop-filter: blur(30px);
+            border-radius: 50px;
+            padding: 35px 35px;
+            box-shadow: 
+                0 8px 32px 0 rgba(0, 0, 0, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            position: relative;
+            overflow: visible;
+            max-height: 85vh;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -150px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(10, 222, 107, 0.6) 0%, rgba(10, 222, 107, 0.3) 40%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            bottom: -120px;
+            right: -120px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(10, 222, 107, 0.5) 0%, rgba(10, 222, 107, 0.25) 40%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .card-header h2 {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .card-header h1 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #fff;
+            font-size: 13px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 13px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #0ADE6B;
+            box-shadow: 0 0 0 3px rgba(10, 222, 107, 0.1);
+        }
+
+        .toggle-senha {
+            position: absolute;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: #0ADE6B;
+            font-size: 11px;
+            cursor: pointer;
+            padding: 5px 8px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-redefinir {
+            width: 100%;
+            padding: 13px;
+            background: #0ADE6B;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-redefinir:hover {
+            background: #09c55f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(10, 222, 107, 0.4);
+        }
+
+        .password-requirements {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .password-requirements h3 {
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .password-requirements ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .password-requirements li {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 11px;
+            margin-bottom: 5px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .password-requirements li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #0ADE6B;
+        }
+
+        .step-indicator {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .step-indicator span {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .btn-voltar {
+                top: 20px;
+                left: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .logo-header {
+                top: 20px;
+                right: 20px;
+            }
+
+            .logo-header img {
+                width: 150px;
+            }
+
+            .glass-card {
+                padding: 35px 30px;
+            }
+        }

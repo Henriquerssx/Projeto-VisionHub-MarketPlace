@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionHub - Produto</title> 
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="styles/style_produtos.css">
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <div class="logo">
+                <a href="destaques.html"> <img src="assets/logo sem bg.png" alt="Logo VisionHub"></a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar...">
+                <button><img src="assets/search.svg"></button>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="cart-icon"><img src="assets/cart4.svg"></div>
+            <div class="user-profile">
+        <img src="assets/person-fill.svg" alt="Foto do usuário">
+        <span>Usuário Cliente</span>
+        </div>
+    </div>
+    </header>
+
+    <div class="banner">
+        <img src="assets/1.png" alt="Banner">
+    </div>
+
+    <section class="product-section" id="product-section">
+        <div class="product-image">
+            <img src="" alt="Carregando produto..." id="product-image">
+        </div>
+
+        <div class="product-details" id="product-details">
+            <h1 id="product-title">Carregando...</h1>
+
+            <div class="color-options">
+                </div>
+
+            <div class="price-section">
+                <span class="price" id="product-price">...</span>
+            </div>
+            
+            <div id="product-stock">
+                </div>
+
+            <div class="action-buttons">
+                <button class="btn-cart" id="btn-add-cart">Adicionar ao Carrinho</button>
+                <button class="btn-buy" id="btn-buy">Comprar</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="comments-section">
+        <div class="comments-header">ADICIONE UM COMENTÁRIO</div>
+        <textarea class="comment-input" placeholder="Comentários"></textarea>
+        
+        <div class="comments-list-header">O que dizem nossos clientes:</div>
+        <div id="comments-list">
+            <p>Carregando avaliações...</p>
+        </div>
+    </section>
+
+    <footer>
+        Todos os direitos reservados VisionHub
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            
+            const params = new URLSearchParams(window.location.search);
+            const produtoId = params.get('id');
+
+            if (!produtoId) {
+                document.getElementById("product-section").innerHTML = "<h1>Produto não encontrado.</h1>";
+                return;
+            }
+
+            const apiUrl = `http://localhost:3000/api/produtos/${produtoId}`;
+
+            try {
+               
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error("Produto não localizado.");
+                }
+                const produto = await response.json();
+
+        
+                document.title = `VisionHub - ${produto.nome}`; 
+                document.getElementById("product-image").src = produto.imagens ? produto.imagens[0] : 'assets/logo.png';
+                document.getElementById("product-image").alt = produto.nome;
+                document.getElementById("product-title").textContent = produto.nome;
+                
+                const precoFormatado = new Intl.NumberFormat('pt-BR', { 
+                    style: 'currency', 
+                    currency: 'BRL' 
+                }).format(produto.preco);
+                document.getElementById("product-price").textContent = precoFormatado;
+                
+                const stockEl = document.getElementById("product-stock");
+                stockEl.textContent = `Estoque disponível: ${produto.quantidade_atual}`;
+                stockEl.style.fontWeight = "500";
+                stockEl.style.color = "#333";
+
+                const btnBuy = document.getElementById("btn-buy");
+                btnBuy.addEventListener("click", () => {
+                    sessionStorage.setItem("idParaComprar", produtoId);
+                    window.location.href = "compras.html";
+                });
+                
+                const btnAddCart = document.getElementById("btn-add-cart");
+                btnAddCart.addEventListener("click", () => {
+                    // (Substituído pela lógica "Comprar Agora")
+                    sessionStorage.setItem("idParaComprar", produtoId);
+                    window.location.href = "compras.html";
+                });
+                
+                fetchAvaliacoes(produtoId);
+
+            } catch (error) {
+                console.error("Erro ao buscar detalhes do produto:", error);
+                document.getElementById("product-section").innerHTML = "<h1>Erro ao carregar produto.</h1>";
+            }
+        }); 
+        async function fetchAvaliacoes(produtoId) {
+            const commentsList = document.getElementById("comments-list");
+            const apiUrl = `http://localhost:3000/api/produtos/${produtoId}/avaliacoes`;
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error("Não foi possível carregar avaliações.");
+                
+                const avaliacoes = await response.json();
+
+                if (avaliacoes.length === 0) {
+                    commentsList.innerHTML = "<p>Este produto ainda não tem avaliações. Seja o primeiro a comentar!</p>";
+                    return;
+                }
+
+                commentsList.innerHTML = "";
+                
+                avaliacoes.forEach(av => {
+                    const reviewElement = document.createElement("div");
+                    reviewElement.className = "comment-item";
+
+                    const data = new Date(av.data_avaliacao).toLocaleDateString('pt-BR');
+                    const estrelas = "★".repeat(av.nota) + "☆".repeat(5 - av.nota);
+
+                    reviewElement.innerHTML = `
+                        <div class="comment-header">
+                            <strong>${av.nome_cliente}</strong>
+                            <span class="comment-stars">${estrelas}</span>
+                            <span class="comment-date">${data}</span>
+                        </div>
+                        <p class="comment-body">${av.comentario}</p>
+                    `;
+                    commentsList.appendChild(reviewElement);
+                });
+
+            } catch (error) {
+                console.error("Erro ao buscar avaliações:", error);
+                commentsList.innerHTML = "<p>Erro ao carregar avaliações.</p>";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionHub - Compra Aprovada</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="styles/style_agradecimentos.css">
+</head>
+<body class="pagina-agradecimento">
+    <div class="left-section">
+        <div class="logo">
+            <img src="assets/logo.png" alt="VisionHub Logo">
+        </div>
+
+        <div class="status-message">
+            <div class="checkmark"></div>
+            <h2>COMPRA APROVADA!</h2>
+        </div>
+
+        <div class="thank-you-message">
+            <h1>VisionHub<br>Parabeniza-lo pela<br>compra !</h1>
+        </div>
+
+        <div class="appreciation-text">
+            A VISIONHUB AGRADECE A PREFERÊNCIA
+        </div>
+
+        <a href="destaques.html" class="btn-voltar">Voltar às Compras</a>
+    </div>
+    <div class="right-section">
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+        
+        <div class="order-summary">
+            <h2 class="summary-title">Resumo do pedido</h2>
+            
+            <div id="cart-summary-items">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const produtoId = sessionStorage.getItem("idParaComprar");
+            const itemsContainer = document.getElementById("cart-summary-items"); 
+
+            if (!produtoId) {
+                if(itemsContainer) itemsContainer.innerHTML = "<p>Nenhum item selecionado.</p>";
+                return;
+            }
+            const apiUrl = `http://localhost:3000/api/produtos/${produtoId}`;
+            
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error("Produto não encontrado.");
+                
+                const produto = await response.json(); 
+
+                itemsContainer.innerHTML = ""; 
+                const itemElement = document.createElement("div");
+                
+                if (document.body.classList.contains("pagina-agradecimento")) {
+                    itemElement.className = "product-card"; 
+                    itemElement.innerHTML = `
+                        <div class="product-image">
+                            <img src="${produto.imagens ? produto.imagens[0] : 'assets/logo.png'}" alt="${produto.nome}">
+                        </div>
+                        <div class="product-name">${produto.nome}</div>
+                    `;
+                } else {
+                    itemElement.className = "cart-item"; 
+                    itemElement.innerHTML = `...`;
+                }
+                itemsContainer.appendChild(itemElement);
+                
+                if (document.body.classList.contains("pagina-agradecimento")) {
+                    sessionStorage.removeItem("idParaComprar");
+                }
+
+            } catch (error) {
+                console.error("Erro ao buscar produto:", error);
+                if(itemsContainer) itemsContainer.innerHTML = "<p>Erro ao carregar o item.</p>";
+            }
+        });
+    </script>
+
+    <script>
+        window.addEventListener('load', function() {
+            document.querySelector('.checkmark').style.animation = 'scaleIn 0.5s ease-out';
+        });
+        setTimeout(() => {
+        window.location.href = 'destaques.html';
+         }, 10000);
+    </script>
+</body>
+</html>

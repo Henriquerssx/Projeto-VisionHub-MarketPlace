@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionHub - Redefinir Senha</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="styles/style_uptade.css">
+</head>
+<body>
+    <button class="btn-voltar" onclick="window.location.href='login.html'">
+        ←
+    </button>
+
+    <div class="logo-header">
+        <img src="assets/logo sem bg.png" alt="Logo" class="logo-icon">
+    </div>
+
+    <div class="login-container">
+        <div class="glow-orb-left"></div>
+        <div class="glow-orb-right"></div>
+        <div class="glass-card">
+
+            <!-- Etapa 1: Identificar usuário -->
+            <div id="step1">
+                <div class="card-header">
+                    <h2>Recuperação de senha</h2>
+                    <h1>Identifique sua conta</h1>
+                </div>
+                <div class="step-indicator">
+                    <span>Etapa 1 de 2</span>
+                </div>
+
+                <form onsubmit="event.preventDefault(); verificarUsuario();">
+                    <div class="form-group">
+                        <label for="identificador">E-mail ou CPF</label>
+                        <input type="text" id="identificador" placeholder="cliente@gmail.com ou 459.069.252-98" required>
+                    </div>
+
+                    <button type="submit" class="btn-redefinir">CONTINUAR</button>
+                </form>
+            </div>
+
+            <!-- Etapa 2: Redefinir senha -->
+            <div id="step2" class="hidden">
+                <div class="card-header">
+                    <h2>Recuperação de senha</h2>
+                    <h1>Redefinir senha</h1>
+                </div>
+                <div class="step-indicator">
+                    <span>Etapa 2 de 2</span>
+                </div>
+
+                <form onsubmit="event.preventDefault(); redefinirSenha();">
+                    <div class="form-group">
+                        <label for="nova-senha">Nova Senha</label>
+                        <div class="senha-wrapper">
+                            <input type="password" id="nova-senha" placeholder="••••••••" required 
+                                   pattern=".{8,}" title="A senha deve conter no mínimo 8 caracteres.">
+                            <button type="button" class="toggle-senha" onclick="toggleSenha('nova-senha', this)">Mostrar</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmar-senha">Confirmar Nova Senha</label>
+                        <div class="senha-wrapper">
+                            <input type="password" id="confirmar-senha" placeholder="••••••••" required>
+                            <button type="button" class="toggle-senha" onclick="toggleSenha('confirmar-senha', this)">Mostrar</button>
+                        </div>
+                    </div>
+
+                    <div class="password-requirements">
+                        <h3>Requisitos da senha:</h3>
+                        <ul>
+                            <li>Mínimo de 8 caracteres</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="btn-redefinir">REDEFINIR SENHA</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       let usuarioIdRecuperacao = null;
+
+async function verificarUsuario() {
+    const identificador = document.getElementById('identificador').value.trim();
+    
+    try {
+        const response = await fetch('http://localhost:3000/api/verificar-usuario', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identificador })
+        });
+        const data = await response.json();
+
+        if (data.success) {
+            usuarioIdRecuperacao = data.usuarioId; // Guardamos o ID para usar no passo 2
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        } else {
+            alert(data.message || 'Usuário não encontrado.');
+        }
+    } catch (error) {
+        alert('Erro ao conectar ao servidor.');
+    }
+}
+
+function toggleSenha(inputId, btn) {
+    const senhaInput = document.getElementById(inputId);
+    if (senhaInput.type === "password") {
+        senhaInput.type = "text";
+        btn.textContent = "Ocultar";
+    } else {
+        senhaInput.type = "password";
+        btn.textContent = "Mostrar";
+    }
+}
+
+async function redefinirSenha() {
+    const novaSenha = document.getElementById('nova-senha').value;
+    const confirmarSenha = document.getElementById('confirmar-senha').value;
+
+    if (novaSenha !== confirmarSenha) {
+        alert('As senhas não coincidem.');
+        return;
+    }
+    if (novaSenha.length < 8) {
+        alert('A senha deve ter no mínimo 8 caracteres.');
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:3000/api/redefinir-senha', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuarioId: usuarioIdRecuperacao, novaSenha })
+        });
+        const data = await response.json();
+
+        if (data.success) {
+            alert('Senha redefinida com sucesso!');
+            window.location.href = 'login.html';
+        } else {
+            alert('Erro ao redefinir senha.');
+        }
+    } catch (error) {
+        alert('Erro no servidor.');
+    }
+}
+    </script>
+</body>
+</html>
