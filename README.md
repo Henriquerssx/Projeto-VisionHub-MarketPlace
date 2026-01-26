@@ -18,7 +18,7 @@ O **VisionHub** é um sistema de e-commerce desenvolvido como parte dos requisit
 
 O projeto simula um ambiente de compra e venda de câmeras, lentes e acessórios, permitindo que usuários naveguem por produtos, adicionem itens ao carrinho e simulem compras.
 
-## 🚀 Tecnologias Utilizadas
+##  Tecnologias Utilizadas
 
 O projeto foi construído utilizando uma arquitetura MVC simplificada:
 
@@ -30,15 +30,15 @@ O projeto foi construído utilizando uma arquitetura MVC simplificada:
     * **HTML5 & CSS3**: Estruturação semântica e estilização customizada (sem uso de frameworks pesados de UI).
     * **JavaScript (Vanilla)**: Manipulação do DOM e lógica de consumo de API (fetch) no lado do cliente.
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
-* 🛒 **Catálogo de Produtos:** Visualização dinâmica de produtos carregados do banco de dados.
-* 🔐 **Autenticação:** Sistema de Cadastro e Login de usuários.
-* 📦 **Carrinho de Compras:** Adição e gerenciamento de itens selecionados.
-* 📄 **Páginas Estáticas e Dinâmicas:** Navegação fluida entre Home, Destaques, Compras e Detalhes do Produto.
-* 💾 **Persistência de Dados:** Script de inicialização (`seed.js`) para popular o banco de dados automaticamente.
+*  **Catálogo de Produtos:** Visualização dinâmica de produtos carregados do banco de dados.
+*  **Autenticação:** Sistema de Cadastro e Login de usuários.
+*  **Carrinho de Compras:** Adição e gerenciamento de itens selecionados.
+*  **Páginas Estáticas e Dinâmicas:** Navegação fluida entre Home, Destaques, Compras e Detalhes do Produto.
+*  **Persistência de Dados:** Script de inicialização (`seed.js`) para popular o banco de dados automaticamente.
 
-## 📂 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```text
 projeto-visionhub-marketplace/
