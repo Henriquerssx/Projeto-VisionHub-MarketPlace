@@ -55,3 +55,29 @@ projeto-visionhub-marketplace/
 ├── seed.js            # Script para popular o banco de dados
 ├── package.json       # Configurações e dependências npm
 └── README.md          # Documentação do projeto
+
+### Passo a Passo
+
+  **Instale as dependências**
+    Este comando irá baixar todas as bibliotecas necessárias (Express, SQLite3, etc.) listadas no `package.json`:
+    ```bash
+    npm install
+    ```
+
+ **Configure o Banco de Dados**
+    Execute o script de inicialização para criar o arquivo `visionhub.db` e inserir os dados iniciais (tabelas e produtos):
+    ```bash
+    node seed.js
+    ```
+
+ **Inicie o Servidor**
+    Agora, rode a aplicação:
+    ```bash
+    node server.js
+    ```
+
+ **Acesse no Navegador**
+    Abra o seu navegador preferido e digite o endereço:
+    `http://localhost:3000`
+
+---
