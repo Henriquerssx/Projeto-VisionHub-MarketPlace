@@ -45,7 +45,6 @@ async function loginUsuario(event) {
         const data = await response.json();
 
         if (data.success) {
-            // Salvamos na sessão apenas para manter o usuário logado no front-end
             sessionStorage.setItem("usuarioLogado", JSON.stringify(data.usuario));
             alert("Login realizado com sucesso!");
             window.location.href = "destaques.html";
