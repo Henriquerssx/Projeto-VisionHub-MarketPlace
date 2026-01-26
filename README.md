@@ -27,7 +27,7 @@ O projeto foi construído utilizando uma arquitetura MVC simplificada:
     * **Express**: Framework para gerenciamento de rotas e requisições HTTP.
     * **SQLite3**: Banco de dados relacional leve (baseado em arquivo) para persistência de usuários e produtos.
 * **Front-end:**
-    * **HTML5 & CSS3**: Estruturação semântica e estilização customizada (sem uso de frameworks pesados de UI).
+    * **HTML & CSS**: Estruturação semântica e estilização customizada (sem uso de frameworks pesados de UI).
     * **JavaScript (Vanilla)**: Manipulação do DOM e lógica de consumo de API (fetch) no lado do cliente.
 
 ##  Funcionalidades
