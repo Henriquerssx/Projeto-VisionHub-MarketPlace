@@ -37,25 +37,6 @@ O projeto foi construído utilizando uma arquitetura MVC simplificada:
 *  **Carrinho de Compras:** Adição e gerenciamento de itens selecionados.
 *  **Páginas Estáticas e Dinâmicas:** Navegação fluida entre Home, Destaques, Compras e Detalhes do Produto.
 *  **Persistência de Dados:** Script de inicialização (`seed.js`) para popular o banco de dados automaticamente.
-
-## Estrutura do Projeto
-
-```text
-projeto-visionhub-marketplace/
-│
-├── node_modules/      # Dependências do projeto
-├── public/            # Arquivos estáticos (Front-end)
-│   ├── assets/        # Imagens e ícones
-│   ├── styles/        # Arquivos CSS
-│   ├── *.html         # Páginas do site
-│   └── auth.js        # Lógica de autenticação no front
-│
-├── visionhub.db       # Arquivo do Banco de Dados SQLite
-├── server.js          # Ponto de entrada da aplicação (Back-end)
-├── seed.js            # Script para popular o banco de dados
-├── package.json       # Configurações e dependências npm
-└── README.md          # Documentação do projeto
-
 ### Passo a Passo
 
   **Instale as dependências**
@@ -79,5 +60,23 @@ projeto-visionhub-marketplace/
  **Acesse no Navegador**
     Abra o seu navegador preferido e digite o endereço:
     `http://localhost:3000`
+
+## Estrutura do Projeto
+
+```text
+projeto-visionhub-marketplace/
+│
+├── node_modules/      # Dependências do projeto
+├── public/            # Arquivos estáticos (Front-end)
+│   ├── assets/        # Imagens e ícones
+│   ├── styles/        # Arquivos CSS
+│   ├── *.html         # Páginas do site
+│   └── auth.js        # Lógica de autenticação no front
+│
+├── visionhub.db       # Arquivo do Banco de Dados SQLite
+├── server.js          # Ponto de entrada da aplicação (Back-end)
+├── seed.js            # Script para popular o banco de dados
+├── package.json       # Configurações e dependências npm
+└── README.md          # Documentação do projeto
 
 ---
