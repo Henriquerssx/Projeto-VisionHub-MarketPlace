@@ -21,7 +21,6 @@
         <div class="glow-orb-right"></div>
         <div class="glass-card">
 
-            <!-- Etapa 1: Identificar usuário -->
             <div id="step1">
                 <div class="card-header">
                     <h2>Recuperação de senha</h2>
@@ -40,8 +39,7 @@
                     <button type="submit" class="btn-redefinir">CONTINUAR</button>
                 </form>
             </div>
-
-            <!-- Etapa 2: Redefinir senha -->
+            
             <div id="step2" class="hidden">
                 <div class="card-header">
                     <h2>Recuperação de senha</h2>
@@ -97,7 +95,7 @@ async function verificarUsuario() {
         const data = await response.json();
 
         if (data.success) {
-            usuarioIdRecuperacao = data.usuarioId; // Guardamos o ID para usar no passo 2
+            usuarioIdRecuperacao = data.usuarioId; 
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.remove('hidden');
         } else {
