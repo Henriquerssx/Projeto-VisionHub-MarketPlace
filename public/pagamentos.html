@@ -208,7 +208,6 @@
                 `;
                 itemsContainer.appendChild(itemElement);
 
-                // 4. Atualizar os totais
                 const taxa = 15.00;
                 const envio = 0.00;
                 const subtotal = produto.preco; 
@@ -253,23 +252,19 @@
     const expiryYearInput = document.getElementById('expiry-year');
     const cvcInput = document.getElementById('cvc');
 
-    // (aceita apenas números, limita a 16)
     cardNumberInput.addEventListener('input', function (e) {
-        let value = e.target.value.replace(/\D/g, ''); // só números
-        value = value.substring(0, 16); // limita a 16 dígitos
-        // coloca espaços a cada 4 dígitos
+        let value = e.target.value.replace(/\D/g, ''); 
+        value = value.substring(0, 16); 
         const formatted = value.replace(/(\d{4})(?=\d)/g, '$1 ');
         e.target.value = formatted;
     });
 
-    // Apenas números nos campos numéricos
     [expiryMonthInput, expiryYearInput, cvcInput].forEach(el => {
         el.addEventListener('input', (e) => {
             e.target.value = e.target.value.replace(/\D/g, '');
         });
     });
 
-    // Função que valida se o cartão expirou
     function isExpired(monthStr, yearStr) {
         if (!monthStr || !yearStr) return true; 
 
@@ -285,17 +280,15 @@
         const currentYear = now.getFullYear();
         const currentMonth = now.getMonth() + 1;
 
-        // Se ano menor que o atual = expirado
         if (fullYear < currentYear) return true;
 
-        // Se mesmo ano e mês menor que o atual = expirado
         if (fullYear === currentYear && month < currentMonth) return true;
 
-        return false; // não expirado
+        return false; 
     }
 
     form.addEventListener('submit', function (e) {
-        e.preventDefault(); // controla envio 
+        e.preventDefault(); 
 
         const cardNumberRaw = cardNumberInput.value.replace(/\s+/g, '');
         const expiryMonth = expiryMonthInput.value;
