@@ -87,7 +87,7 @@ async function verificarUsuario() {
     const identificador = document.getElementById('identificador').value.trim();
     
     try {
-        const response = await fetch('http://localhost:3000/api/verificar-usuario', {
+        const response = await fetch('/api/verificar-usuario', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ identificador })
@@ -131,7 +131,7 @@ async function redefinirSenha() {
     }
 
     try {
-        const response = await fetch('http://localhost:3000/api/redefinir-senha', {
+        const response = await fetch('/api/redefinir-senha', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ usuarioId: usuarioIdRecuperacao, novaSenha })

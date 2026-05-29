@@ -81,7 +81,7 @@
                 return;
             }
 
-            const apiUrl = `http://localhost:3000/api/produtos/${produtoId}`;
+            const apiUrl = `/api/produtos/${produtoId}`;
 
             try {
                
@@ -130,7 +130,7 @@
         }); 
         async function fetchAvaliacoes(produtoId) {
             const commentsList = document.getElementById("comments-list");
-            const apiUrl = `http://localhost:3000/api/produtos/${produtoId}/avaliacoes`;
+            const apiUrl = `/api/produtos/${produtoId}/avaliacoes`;
 
             try {
                 const response = await fetch(apiUrl);
