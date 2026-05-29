@@ -1,0 +1,1260 @@
+{
+  "version": "8",
+  "dialect": "postgres",
+  "id": "6c9ddd9e-2cb3-4e81-96e1-741a24d6f773",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "isRlsEnabled": false,
+      "name": "avaliacao_produto",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "cliente",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "detalhe_cartao",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "endereco",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "estoque",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "imagem_produto",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "item_pedido",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "pagamento",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "pedido",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "produto",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_avaliacao",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "avaliacao_produto"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "nota",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "avaliacao_produto"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "comentario",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "avaliacao_produto"
+    },
+    {
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "data_avaliacao",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "avaliacao_produto"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_cliente",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "avaliacao_produto"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_produto",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "avaliacao_produto"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_cliente",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "cliente"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "nome",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "cliente"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "senha",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "cliente"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "email",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "cliente"
+    },
+    {
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "telefone",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "cliente"
+    },
+    {
+      "type": "varchar(18)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "cpf_cnpj",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "cliente"
+    },
+    {
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "data_cadastro",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "cliente"
+    },
+    {
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "'cliente'",
+      "generated": null,
+      "identity": null,
+      "name": "tipo_usuario",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "cliente"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_detalhe_cartao",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "nome_titular",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "type": "varchar(4)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "ultimos_digitos",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "type": "varchar(2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "validade_mes",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "type": "varchar(4)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "validade_ano",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "bandeira",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "tipo_cartao",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_pagamento",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_endereco",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "varchar(10)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "cep",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "rua",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "numero",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "complemento",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "bairro",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "cidade",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "varchar(2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "estado",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_cliente",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_estoque",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "estoque"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "quantidade_atual",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "estoque"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "quantidade_minima",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "estoque"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "quantidade_reservada",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "estoque"
+    },
+    {
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "data_atualizacao",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "estoque"
+    },
+    {
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "status_estoque",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "estoque"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_produto",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "estoque"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_imagem_produto",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "imagem_produto"
+    },
+    {
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "url_imagem",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "imagem_produto"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "ordem",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "imagem_produto"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_produto",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "imagem_produto"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_item_pedido",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "item_pedido"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "quantidade",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "item_pedido"
+    },
+    {
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "preco_unitario",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "item_pedido"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_pedido",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "item_pedido"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_produto",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "item_pedido"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_pagamento",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pagamento"
+    },
+    {
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "metodo_pagamento",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pagamento"
+    },
+    {
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "status_pagamento",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pagamento"
+    },
+    {
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "valor_total",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pagamento"
+    },
+    {
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "data_pagamento",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pagamento"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_pedido",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pagamento"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_pedido",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedido"
+    },
+    {
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "data_pedido",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedido"
+    },
+    {
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "valor_total",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedido"
+    },
+    {
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "status",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedido"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_cliente",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedido"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_endereco",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedido"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id_produto",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "produto"
+    },
+    {
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "nome",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "produto"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "marca",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "produto"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "modelo",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "produto"
+    },
+    {
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "categoria",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "produto"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "descricao",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "produto"
+    },
+    {
+      "type": "numeric(10,2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "preco",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "produto"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_cliente"
+      ],
+      "schemaTo": "public",
+      "tableTo": "cliente",
+      "columnsTo": [
+        "id_cliente"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "avaliacao_produto_id_cliente_cliente_id_cliente_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "avaliacao_produto"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_produto"
+      ],
+      "schemaTo": "public",
+      "tableTo": "produto",
+      "columnsTo": [
+        "id_produto"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "avaliacao_produto_id_produto_produto_id_produto_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "avaliacao_produto"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_pagamento"
+      ],
+      "schemaTo": "public",
+      "tableTo": "pagamento",
+      "columnsTo": [
+        "id_pagamento"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "detalhe_cartao_id_pagamento_pagamento_id_pagamento_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "detalhe_cartao"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_cliente"
+      ],
+      "schemaTo": "public",
+      "tableTo": "cliente",
+      "columnsTo": [
+        "id_cliente"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "endereco_id_cliente_cliente_id_cliente_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "endereco"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_produto"
+      ],
+      "schemaTo": "public",
+      "tableTo": "produto",
+      "columnsTo": [
+        "id_produto"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "estoque_id_produto_produto_id_produto_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "estoque"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_produto"
+      ],
+      "schemaTo": "public",
+      "tableTo": "produto",
+      "columnsTo": [
+        "id_produto"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "imagem_produto_id_produto_produto_id_produto_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "imagem_produto"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_pedido"
+      ],
+      "schemaTo": "public",
+      "tableTo": "pedido",
+      "columnsTo": [
+        "id_pedido"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "item_pedido_id_pedido_pedido_id_pedido_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "item_pedido"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_produto"
+      ],
+      "schemaTo": "public",
+      "tableTo": "produto",
+      "columnsTo": [
+        "id_produto"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "item_pedido_id_produto_produto_id_produto_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "item_pedido"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_pedido"
+      ],
+      "schemaTo": "public",
+      "tableTo": "pedido",
+      "columnsTo": [
+        "id_pedido"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "pagamento_id_pedido_pedido_id_pedido_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "pagamento"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_cliente"
+      ],
+      "schemaTo": "public",
+      "tableTo": "cliente",
+      "columnsTo": [
+        "id_cliente"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "pedido_id_cliente_cliente_id_cliente_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "pedido"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_endereco"
+      ],
+      "schemaTo": "public",
+      "tableTo": "endereco",
+      "columnsTo": [
+        "id_endereco"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "pedido_id_endereco_endereco_id_endereco_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "pedido"
+    },
+    {
+      "columns": [
+        "id_avaliacao"
+      ],
+      "nameExplicit": false,
+      "name": "avaliacao_produto_pkey",
+      "schema": "public",
+      "table": "avaliacao_produto",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_cliente"
+      ],
+      "nameExplicit": false,
+      "name": "cliente_pkey",
+      "schema": "public",
+      "table": "cliente",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_detalhe_cartao"
+      ],
+      "nameExplicit": false,
+      "name": "detalhe_cartao_pkey",
+      "schema": "public",
+      "table": "detalhe_cartao",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_endereco"
+      ],
+      "nameExplicit": false,
+      "name": "endereco_pkey",
+      "schema": "public",
+      "table": "endereco",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_estoque"
+      ],
+      "nameExplicit": false,
+      "name": "estoque_pkey",
+      "schema": "public",
+      "table": "estoque",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_imagem_produto"
+      ],
+      "nameExplicit": false,
+      "name": "imagem_produto_pkey",
+      "schema": "public",
+      "table": "imagem_produto",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_item_pedido"
+      ],
+      "nameExplicit": false,
+      "name": "item_pedido_pkey",
+      "schema": "public",
+      "table": "item_pedido",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_pagamento"
+      ],
+      "nameExplicit": false,
+      "name": "pagamento_pkey",
+      "schema": "public",
+      "table": "pagamento",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_pedido"
+      ],
+      "nameExplicit": false,
+      "name": "pedido_pkey",
+      "schema": "public",
+      "table": "pedido",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id_produto"
+      ],
+      "nameExplicit": false,
+      "name": "produto_pkey",
+      "schema": "public",
+      "table": "produto",
+      "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "name": "cliente_email_key",
+      "schema": "public",
+      "table": "cliente",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "cpf_cnpj"
+      ],
+      "nullsNotDistinct": false,
+      "name": "cliente_cpf_cnpj_key",
+      "schema": "public",
+      "table": "cliente",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_produto"
+      ],
+      "nullsNotDistinct": false,
+      "name": "estoque_id_produto_key",
+      "schema": "public",
+      "table": "estoque",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id_pedido"
+      ],
+      "nullsNotDistinct": false,
+      "name": "pagamento_id_pedido_key",
+      "schema": "public",
+      "table": "pagamento",
+      "entityType": "uniques"
+    }
+  ],
+  "renames": []
+}

@@ -1,0 +1,5 @@
+node_modules/
+visionhub.db
+.env
+.netlify/state.json
+dist/
